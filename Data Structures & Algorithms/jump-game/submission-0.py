@@ -1,9 +1,10 @@
 class Solution:
-    def canJump(self, nums: List[int]) -> bool:
-        max_right = 0
+    def canJump(self, nums: list[int]) -> bool:
+        max_jump = 0
         for i in range(len(nums)):
-            if i > max_right:
+            if i > max_jump:
                 return False
-            max_right = max(max_right, i + nums[i])
-
-        return True
+            max_jump = max(max_jump, i + nums[i])
+            
+            if max_jump >= len(nums) - 1:
+                return True
