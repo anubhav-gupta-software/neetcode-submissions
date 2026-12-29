@@ -1,12 +1,12 @@
 class Solution:
-    def maxArea(self, height: List[int]) -> int:
+    def maxArea(self, height: list[int]) -> int:
+        max_water = 0
         i, j = 0, len(height) - 1
-        max_area = 0
         while i < j:
-            area = (j - i) * min(height[i],height[j])
-            max_area = max(area, max_area)
-            if height[i] > height[j]:
-                j -= 1
+            max_water = max(max_water, min(height[i], height[j]) * (j - i))
+            if height[i] < height[j]:
+                i += 1
             else:
-                i += 1 
-        return max_area
+                j -= 1
+        
+        return max_water
